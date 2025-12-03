@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГК Потенциал - Наши услуги</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; }
+        :root {
+            --primary-dark: #0a2463; --primary-medium: #1e40af; --primary-light: #3b82f6;
+            --accent: #2563eb; --text-dark: #1f2937; --text-light: #6b7280;
+            --bg-light: #f8fafc; --bg-white: #ffffff; --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --radius: 12px; --transition: all 0.3s ease;
+        }
+        body { background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%); color: var(--text-dark); line-height: 1.6; padding: 0; max-width: 100%; }
+        .app-container { max-width: 500px; margin: 0 auto; background: var(--bg-white); min-height: 100vh; box-shadow: 0 0 30px rgba(0, 60, 150, 0.1); }
+        .header { background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium)); color: white; padding: 25px 20px; text-align: center; }
+        .logo { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+        .tagline { font-size: 14px; opacity: 0.9; font-weight: 300; max-width: 300px; margin: 0 auto; }
+        .main-content { padding: 20px; }
+        .section-title { font-size: 20px; font-weight: 600; color: var(--primary-dark); margin-bottom: 20px; text-align: center; padding-bottom: 10px; border-bottom: 2px solid var(--primary-light); width: 100%; }
+        .services-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 25px; }
+        .service-btn { background: linear-gradient(135deg, var(--bg-white), #f1f5f9); border: 2px solid var(--primary-light); border-radius: var(--radius); padding: 18px 15px; font-size: 16px; font-weight: 600; color: var(--primary-dark); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: space-between; text-align: left; box-shadow: var(--shadow); }
+        .service-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(37, 99, 235, 0.15); background: linear-gradient(135deg, #eff6ff, #e0e7ff); }
+        .sub-services { display: none; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; padding-left: 10px; }
+        .sub-services.show { display: grid; }
+        .sub-service { background: var(--bg-light); border: 1px solid #dbeafe; border-radius: 10px; padding: 14px; font-size: 14px; color: var(--text-dark); }
+        .service-detail { display: none; background: var(--bg-white); border-radius: var(--radius); padding: 25px; margin: 20px 0; box-shadow: var(--shadow); }
+        .service-detail.active { display: block; }
+        .back-btn { background: var(--bg-light); border: 1px solid #d1d5db; border-radius: 50px; padding: 12px 20px; font-size: 14px; color: var(--text-dark); cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+        .checklist-section { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: var(--radius); padding: 25px; margin: 30px 0; text-align: center; }
+        .checklist-btn { background: linear-gradient(135deg, var(--primary-medium), var(--primary-light)); color: white; border: none; border-radius: 50px; padding: 15px 30px; font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .footer { background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium)); color: white; padding: 30px 20px; margin-top: 40px; }
+        .contact-btn { background: white; color: var(--primary-dark); border: none; border-radius: 50px; padding: 16px 24px; font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; margin: 20px 0; width: 100%; }
+        .stock-photo { width: 100%; height: 180px; border-radius: var(--radius); margin: 20px 0; object-fit: cover; box-shadow: var(--shadow); }
+        @media (max-width: 480px) { .app-container { border-radius: 0; } .main-content { padding: 15px; } .service-btn { padding: 16px 12px; font-size: 15px; } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">ГК "Потенциал"</div>
+            <div class="tagline">Там, где нужна надежная опора</div>
+        </div>
+        <div class="main-content">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid" id="mainServices">
+                <div class="service-btn" onclick="toggleSubServices('childrenServices')">
+                    <span><i class="fas fa-child"></i> Услуги для детей</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="sub-services" id="childrenServices">
+                    <div class="sub-service">Дефектолог</div><div class="sub-service">Логопед</div><div class="sub-service">Психолог</div>
+                    <div class="sub-service">Нейропсихолог</div><div class="sub-service">Реабилитолог</div><div class="sub-service">Массаж</div>
+                    <div class="sub-service">ЛФК/АФК</div><div class="sub-service">Сенсорная интеграция</div><div class="sub-service">Логопедический массаж</div>
+                    <div class="sub-service">Остеопат</div><div class="sub-service">Педагог по социальной адаптации</div><div class="sub-service">Групповые занятия</div>
+                </div>
+                <div class="service-btn" onclick="toggleSubServices('adultServices')">
+                    <span><i class="fas fa-user"></i> Услуги для взрослых</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="sub-services" id="adultServices">
+                    <div class="sub-service">Остеопат</div><div class="sub-service">Массаж</div>
+                    <div class="sub-service">Психолог, консультации по образовательному и реабилитационному маршруту</div>
+                </div>
+                <div class="service-btn" onclick="showServiceDetail('insoles')">
+                    <span><i class="fas fa-shoe-prints"></i> Изготовление индивидуальных стелек</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="service-btn" onclick="showServiceDetail('tsr')">
+                    <span><i class="fas fa-wheelchair"></i> ТСР</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="service-btn" onclick="showServiceDetail('legal')">
+                    <span><i class="fas fa-balance-scale"></i> Юридическая помощь</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="service-btn" onclick="showServiceDetail('education')">
+                    <span><i class="fas fa-graduation-cap"></i> Обучение специалистов</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="service-btn" onclick="showServiceDetail('certificates')">
+                    <span><i class="fas fa-gift"></i> Подарочные сертификаты</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1516627145497-ae6956ef36f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Дети на занятиях" class="stock-photo" onerror="this.style.display='none'">
+            <div class="checklist-section">
+                <div class="checklist-title">Проблемы с обучением особенного ребенка в школе?</div>
+                <button class="checklist-btn" onclick="showChecklist()"><i class="fas fa-download"></i> Скачать чек-лист</button>
+                <p style="margin-top: 15px; font-size: 14px; color: var(--text-light);">Права родителей и детей-инвалидов в системе образования</p>
+            </div>
+            <div class="service-detail" id="insolesDetail">
+                <button class="back-btn" onclick="hideServiceDetails()"><i class="fas fa-arrow-left"></i> Назад к услугам</button>
+                <h2>Изготовление индивидуальных стелек</h2>
+                <p>Ортопедические стельки для взрослых и детей</p>
+                <ul>
+                    <li>Изготовление от 15 до 30 минут</li><li>Компьютерная плантоскопия</li><li>Оценка динамики</li>
+                    <li>Подбор оптимальной жесткости</li><li>Возможен выезд на дом</li>
+                </ul>
+            </div>
+            <div class="service-detail" id="legalDetail">
+                <button class="back-btn" onclick="hideServiceDetails()"><i class="fas fa-arrow-left"></i> Назад к услугам</button>
+                <h2>Юридическая помощь</h2>
+                <p>Наши юристы оказывают комплексные консультационные услуги:</p>
+                <ul>
+                    <li>Семейные, трудовые, гражданско-правовые споры</li>
+                    <li>Помощь во взаимодействии с государственными органами</li>
+                    <li>Сопровождение образовательного и реабилитационного процесса</li>
+                    <li>Защита прав людей с инвалидностью</li>
+                </ul>
+            </div>
+            <div class="service-detail" id="educationDetail">
+                <button class="back-btn" onclick="hideServiceDetails()"><i class="fas fa-arrow-left"></i> Назад к услугам</button>
+                <h2>Обучение специалистов</h2>
+                <p>Мы обучаем и повышаем квалификацию помогающих специалистов:</p>
+                <ul>
+                    <li>Тьюторы и няни</li><li>Реабилитологи и массажисты</li><li>Социальные работники и сиделки</li>
+                    <li>Специалисты сенсорной интеграции</li><li>Дефектологи и ABA-терапевты</li>
+                    <li>И многие другие специалисты помогающих профессий</li>
+                </ul>
+                <p style="margin-top: 20px; font-size: 14px; color: var(--text-light);"><i class="fas fa-diploma"></i> ДПО, ПО с выдачей диплома государственного образца</p>
+            </div>
+            <div class="service-detail" id="certificatesDetail">
+                <button class="back-btn" onclick="hideServiceDetails()"><i class="fas fa-arrow-left"></i> Назад к услугам</button>
+                <h2>Подарочные сертификаты</h2>
+                <p>Подарите заботу о здоровье своим близким!</p>
+                <div style="text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-radius: var(--radius); margin: 20px 0;">
+                    <i class="fas fa-gift" style="font-size: 48px; color: var(--primary-light); margin-bottom: 20px;"></i>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--primary-dark); margin-bottom: 15px;">Свяжитесь с администратором для покупки</p>
+                    <p style="color: var(--text-light);">Выберите номинал и оформление<br>Сертификат действует 6 месяцев</p>
+                </div>
+            </div>
+            <div class="service-detail" id="tsrDetail">
+                <button class="back-btn" onclick="hideServiceDetails()"><i class="fas fa-arrow-left"></i> Назад к услугам</button>
+                <h2>Технические средства реабилитации (ТСР)</h2>
+                <p>Полный комплекс услуг по подбору и обеспечению техническими средствами реабилитации:</p>
+                <ul>
+                    <li>Кресла-коляски и ходунки</li><li>Протезно-ортопедические изделия</li>
+                    <li>Средства для передвижения</li><li>Адаптация жилого пространства</li>
+                    <li>Консультации по подбору и использованию ТСР</li>
+                </ul>
+            </div>
+            <div class="service-detail" id="checklistDetail">
+                <button class="back-btn" onclick="hideServiceDetails()"><i class="fas fa-arrow-left"></i> Назад к услугам</button>
+                <h2>Чек-лист для родителей</h2>
+                <p><strong>Проблемы с обучением особенного ребенка в школе?</strong></p>
+                <div style="background: #f0f9ff; padding: 20px; border-radius: var(--radius); margin: 20px 0;">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 15px;">Ваши права:</h3>
+                    <ul><li>Бесплатные учебники и пособия</li><li>Педагоги для занятий на дому</li><li>Специалисты по рекомендации ПМПК</li><li>Адаптированная программа обучения</li><li>Специальные условия аттестации</li></ul>
+                </div>
+                <div style="background: #fef3c7; padding: 20px; border-radius: var(--radius); margin: 20px 0;">
+                    <h3 style="color: #92400e; margin-bottom: 15px;">Куда жаловаться:</h3>
+                    <ol><li>Директор школы (письменно)</li><li>Управление образования города</li><li>Министерство образования региона</li><li>Прокуратура</li><li>Уполномоченный по правам ребенка</li></ol>
+                </div>
+                <button class="checklist-btn" onclick="downloadChecklist()" style="width: 100%; margin-top: 20px;"><i class="fas fa-file-pdf"></i> Скачать полный чек-лист (PDF)</button>
+            </div>
+        </div>
+        <div class="footer">
+            <button class="contact-btn" onclick="callAdmin()"><i class="fas fa-phone-alt"></i> Позвонить администратору</button>
+            <div class="contact-info">
+                <div><i class="fas fa-phone"></i><span>+7 (967) 639-76-63</span></div>
+                <div><i class="fas fa-map-marker-alt"></i><span>Екатеринбург, ул. Техническая, 94</span></div>
+                <div><i class="fas fa-clock"></i><span>Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00</span></div>
+            </div>
+            <div style="text-align: center; margin-top: 25px; opacity: 0.7; font-size: 12px;">© Группа компаний "Потенциал"<br>Все права защищены</div>
+        </div>
+    </div>
+    <script>
+        function toggleSubServices(id) { const e = document.getElementById(id); const b = e.previousElementSibling; e.classList.toggle('show'); b.classList.toggle('active'); document.querySelectorAll('.sub-services').forEach(s => { if (s.id !== id && s.classList.contains('show')) s.classList.remove('show'); }); document.querySelectorAll('.service-btn').forEach(btn => { if (btn !== b && btn.classList.contains('active')) btn.classList.remove('active'); }); }
+        function showServiceDetail(s) { document.getElementById('mainServices').style.display = 'none'; document.querySelector('.section-title').style.display = 'none'; document.querySelector('.checklist-section').style.display = 'none'; document.querySelector('.stock-photo').style.display = 'none'; document.getElementById(s + 'Detail').classList.add('active'); }
+        function hideServiceDetails() { document.querySelectorAll('.service-detail').forEach(d => d.classList.remove('active')); document.getElementById('mainServices').style.display = 'grid'; document.querySelector('.section-title').style.display = 'inline-block'; document.querySelector('.checklist-section').style.display = 'block'; document.querySelector('.stock-photo').style.display = 'block'; }
+        function showChecklist() { showServiceDetail('checklist'); }
+        function callAdmin() { window.open('tel:+79676397663'); }
+        function downloadChecklist() { alert('Чек-лист будет отправлен вам в ближайшее время. Также вы можете запросить его у администратора.'); }
+        if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); Telegram.WebApp.setHeaderColor('#0a2463'); }
+    </script>
+</body>
+</html>
